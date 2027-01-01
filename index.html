@@ -32,9 +32,9 @@
             id="toggle-rail"
             class="icon-btn rail-toggle-btn"
             type="button"
-            aria-label="Toggle Knowledge Web rail"
-            aria-expanded="true"
-            title="Collapse Knowledge Web rail"
+            aria-label="Toggle Layers"
+            aria-expanded="false"
+            title="Toggle Layers"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M2.5 3.5H13.5M2.5 8H10.5M2.5 12.5H13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
@@ -49,8 +49,8 @@
         <div class="top-divider" aria-hidden="true"></div>
 
         <nav id="camera-presets" class="camera-presets" aria-label="Camera views">
-          <button class="pill-btn is-active" type="button" data-camera="baldy-overview" id="cam-baldy-overview">
-            Baldy Overview
+          <button class="pill-btn is-active" type="button" data-camera="ranch-overview" id="cam-ranch-overview">
+            Ranch Overview
           </button>
           <button class="pill-btn" type="button" data-camera="river-floodplain" id="cam-river-floodplain">
             River Floodplain
@@ -78,6 +78,16 @@
           <span class="status-dot dot-sage" aria-hidden="true"></span>
           3D Terrain
         </button>
+
+        <button
+          id="btn-fly"
+          class="pill-btn"
+          type="button"
+          aria-pressed="false"
+          title="Fly the map camera"
+        >
+          Fly
+        </button>
       </header>
 
       <!-- AOI Active Drawing Banner -->
@@ -87,8 +97,8 @@
         <button id="btn-cancel-aoi" class="banner-cancel-btn" type="button">Esc to cancel</button>
       </div>
 
-      <!-- Left Floating Knowledge Web Rail (316px, collapsible) -->
-      <aside id="knowledge-rail" class="knowledge-rail" aria-label="Knowledge Web controls">
+      <!-- Left Floating Layers rail (316px, collapsible) -->
+      <aside id="knowledge-rail" class="knowledge-rail is-collapsed" aria-label="Layers">
         <div class="rail-scroll">
           <!-- Section 1: ODM Drone Imagery -->
           <section class="rail-section" aria-labelledby="heading-odm">
@@ -159,7 +169,7 @@
           <!-- Section 2: Ranch Knowledge Layers -->
           <section class="rail-section" aria-labelledby="heading-layers">
             <div class="section-header">
-              <h2 id="heading-layers" class="section-title">Ranch Knowledge Layers</h2>
+              <h2 id="heading-layers" class="section-title">Data</h2>
               <span id="data-source-tag" class="micro-badge mono">Live</span>
             </div>
 
@@ -173,11 +183,11 @@
                     <span id="count-trail-cams" class="count-pill mono">12</span>
                   </label>
                   <label class="switch" for="toggle-trail-cams">
-                    <input id="toggle-trail-cams" type="checkbox" checked />
+                    <input id="toggle-trail-cams" type="checkbox" />
                     <span class="switch-track"></span>
                   </label>
                 </div>
-                <div id="species-filter-group" class="filter-pills" role="group" aria-label="Species filter">
+                <div id="species-filter-group" class="filter-pills is-dimmed" role="group" aria-label="Species filter">
                   <button class="filter-pill is-active" type="button" data-species="all" id="species-all">All</button>
                   <button class="filter-pill" type="button" data-species="elk" id="species-elk">Elk</button>
                   <button class="filter-pill" type="button" data-species="deer" id="species-deer">Deer</button>
@@ -320,7 +330,7 @@
 
       <!-- Bottom Floating Time & Telemetry Bar -->
       <footer id="bottom-bar" class="bottom-bar" aria-label="Time filter and telemetry">
-        <div class="time-window">
+        <div id="time-window" class="time-window is-hidden">
           <div class="time-meta">
             <span class="time-label">Trail Cam Years</span>
             <span id="year-range-label" class="mono year-range-pill">2019–2026</span>
@@ -369,6 +379,11 @@
           <span id="spectral-readout" class="telemetry-cell telemetry-spectral">NDRE · click terrain to sample</span>
         </div>
       </footer>
+
+      <div id="fly-controls" class="fly-controls" aria-label="Fly speed">
+        <label class="fly-speed-label" for="fly-speed">Fly speed</label>
+        <input id="fly-speed" class="fly-speed-input" type="range" min="1" max="10" step="1" value="4" />
+      </div>
     </div>
 
     <script type="module" src="/src/main.js"></script>

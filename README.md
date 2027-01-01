@@ -17,7 +17,7 @@ Open the local URL printed in your terminal (default `http://127.0.0.1:5173`).
 
 ## What's Inside
 
-- **True 3D Terrain Over MPG Ranch:** MapLibre GL JS with 3D elevation relief, 1-click camera presets (*Mount Baldy Overview*, *Bitterroot Floodplain*, *South Draw Restoration*, *Upper Baldy Ridge*, *Upland GCP Grid*), and terrain exaggeration control.
+- **True 3D Terrain Over MPG Ranch:** MapLibre GL JS with 3D elevation relief, 1-click camera presets (*Ranch Overview*, *Bitterroot Floodplain*, *South Draw Restoration*, *Upper Baldy Ridge*, *Upland GCP Grid*), and terrain exaggeration control.
 - **Mavic 3M ODM Spectral & Canopy Overlays (`/api/titiler/*`):** Draped XYZ tiles with live switching across `RGB Ortho`, `NDVI`, `NDRE (Red Edge)`, and `CHM (DSM − DTM)` across multi-season, annually-GCP-verified flights (`EPSG:32612 / NAVD88`) plus opacity control.
 - **Unified Ranch Knowledge Web (`/api/ranch/*`):**
   - **Trail Camera Network (2019–2026):** Multi-year wildlife detections by species group (`Elk`, `Mule/Whitetail Deer`, `Black Bear`, `Predators`) with interactive year-range filtering.
@@ -30,6 +30,10 @@ Open the local URL printed in your terminal (default `http://127.0.0.1:5173`).
 ## Connecting Live BigQuery & TiTiler
 
 Copy `.env.example` to `.env` and set your server-side `MPG_BIGQUERY_*` and `MPG_TITILER_*` variables. All credentials stay strictly server-side inside `server/`.
+
+## Plans
+
+- [Explore view plan](docs/plans/explore-view.md)
 
 ## Scripts
 

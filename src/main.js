@@ -1,5 +1,6 @@
 import './styles.css';
 import { createRanchMap } from './map.js';
+import { createMapFly } from './mapFly.js';
 import { createAoiDrawer } from './aoiDraw.js';
 import {
   BAND_META,
@@ -31,10 +32,10 @@ const state = {
   odmVisible: true,
   odmOpacity: 0.74,
   terrainEnabled: true,
-  railCollapsed: false,
+  railCollapsed: true,
 
   layers: {
-    'trail-cams': true,
+    'trail-cams': false,
     weather: true,
     plots: true,
     gcps: true,
@@ -68,6 +69,8 @@ const el = {
   knowledgeRail: document.getElementById('knowledge-rail'),
   cameraPresets: document.getElementById('camera-presets'),
   toggleTerrain: document.getElementById('toggle-terrain'),
+  btnFly: document.getElementById('btn-fly'),
+  flySpeed: document.getElementById('fly-speed'),
   aoiDrawBanner: document.getElementById('aoi-draw-banner'),
   btnCancelAoi: document.getElementById('btn-cancel-aoi'),
 
@@ -117,6 +120,7 @@ const el = {
   inspectorContent: document.getElementById('inspector-content'),
   btnCloseInspector: document.getElementById('btn-close-inspector'),
 
+  timeWindow: document.getElementById('time-window'),
   yearStartSlider: document.getElementById('year-start-slider'),
   yearEndSlider: document.getElementById('year-end-slider'),
   yearRangeFill: document.getElementById('year-range-fill'),
@@ -550,6 +554,38 @@ el.toggleTerrain.addEventListener('click', () => {
   mapController.setTerrainEnabled(state.terrainEnabled);
 });
 
+const mapFly = createMapFly(mapController.map, mapController.map.getCanvas());
+
+function setFlyEnabled(enabled) {
+  const on = mapFly.setEnabled(enabled);
+  el.btnFly.classList.toggle('is-active', on);
+  el.btnFly.setAttribute('aria-pressed', String(on));
+}
+
+el.btnFly.addEventListener('click', () => {
+  setFlyEnabled(!mapFly.isEnabled());
+});
+
+el.flySpeed.addEventListener('input', () => {
+  mapFly.setSpeed(el.flySpeed.value);
+});
+
+window.addEventListener('keydown', (event) => {
+  if (event.code === 'Escape' && mapFly.isEnabled()) {
+    setFlyEnabled(false);
+    return;
+  }
+  if (event.code === 'KeyF' && !event.repeat) {
+    setFlyEnabled(!mapFly.isEnabled());
+  }
+});
+
+window.__MIRROR_WORLD_MAP__ = {
+  map: mapController.map,
+  fly: mapFly,
+  trees: mapController.treeLayer,
+};
+
 // ODM Controls
 el.toggleOdm.addEventListener('change', () => {
   state.odmVisible = el.toggleOdm.checked;
@@ -589,6 +625,9 @@ function bindLayerSwitch(inputEl, groupKey, subGroupEl = null) {
     mapController.setKnowledgeLayerVisibility(groupKey, visible);
     if (subGroupEl) {
       subGroupEl.classList.toggle('is-dimmed', !visible);
+    }
+    if (groupKey === 'trail-cams') {
+      el.timeWindow.classList.toggle('is-hidden', !visible);
     }
   });
 }
